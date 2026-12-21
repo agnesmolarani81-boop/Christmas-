@@ -40,3 +40,18 @@ input[type=range]{flex:1;accent-color:var(--red);min-width:0}
 @keyframes zoom{from{scale:.86}}
 #back h1{color:var(--cream);font-size:2rem}
 .hint{color:#fff;margin:0}
+
+/* tema merah beludru */
+body{background:#4c0a14;animation:none}
+body::before,body::after{display:none}
+#intro{padding:0;display:flex;align-items:center;justify-content:center}
+.cover{position:relative;width:100%;max-width:420px;aspect-ratio:941/1672;background:url(intro.jpg) center/cover}
+#open{position:absolute;left:30%;top:74.2%;width:40%;height:6.6%;margin:0;padding:0;background:none;border:0;outline:0}
+main{padding:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.stage{margin:0;aspect-ratio:941/1672;background:url(booth.jpg) center/cover}
+.paper{left:31.3%;width:37.5%;top:23%}
+button{background:#8a1220;color:#f8e3c4;border:3px double #f0d3a8;outline:3px solid #8a1220}
+#open{background:none;border:0;outline:0}
+#see{position:absolute;left:50%;transform:translateX(-50%);bottom:3%;margin:0;padding:12px 40px;white-space:nowrap}
+main{position:relative;max-width:420px}
+#result{background:#2a0309b3}
