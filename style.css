@@ -16,7 +16,7 @@ body::after{bottom:0;transform:scaleY(-1)}
 .card,.panel{background:var(--cream);border:3px double var(--wine);border-radius:18px;padding:22px}
 #intro.bye{animation:bye .7s forwards}
 @keyframes bye{to{opacity:0;transform:scale(1.15)}}
-main{max-width:420px;margin:auto;padding:24px 16px 48px}
+main{max-width:420px;margin:auto;padding:0 16px 32px}
 button,.btn{display:inline-block;font:700 1.05rem 'Cormorant Garamond',serif;background:var(--red);color:var(--cream);border:2px solid var(--cream);outline:2px solid var(--red);border-radius:30px;padding:10px 22px;margin:6px;cursor:pointer}
 button:disabled{opacity:.6}
 canvas{display:block;width:100%;height:auto;box-shadow:0 8px 18px #0004}
@@ -26,13 +26,17 @@ canvas{display:block;width:100%;height:auto;box-shadow:0 8px 18px #0004}
 input[type=range]{flex:1;accent-color:var(--red);min-width:0}
 #preview{width:70%;margin:auto}
 .audio label{display:flex;gap:10px;align-items:center}
-.stage{position:relative;aspect-ratio:720/1280;background:url(bg.jpg) center/cover;margin:0 -16px}
+.stage{position:relative;aspect-ratio:720/1280;background:url(printer.jpg) center/cover;margin:0 -16px}
 .paper{position:absolute;left:27.5%;width:45%;top:23.7%;overflow:hidden}
 .paper canvas{transform:translateY(-101%);box-shadow:none}
-#result{position:fixed;inset:0;z-index:9;background:#3a0a16cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;perspective:1000px;animation:fade .6s}
+#result{position:fixed;inset:0;z-index:9;background:#0006;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;perspective:1000px;animation:fade .6s}
 @keyframes fade{from{opacity:0}}
 #flip{position:relative;height:72vh;aspect-ratio:948/2840;transform-style:preserve-3d;transition:transform .8s}
 #flip.flipped{transform:rotateY(180deg)}
 #front,#back{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
 #back{transform:rotateY(180deg);background:#5c0f22;padding:12px;border-radius:8px;overflow:auto}
 #message{background:var(--cream);margin:0;padding:12px;font-size:1rem;border:4px dotted #5c0f22;outline:4px solid var(--cream)}
+#flip{cursor:pointer;animation:zoom .9s ease-out}
+@keyframes zoom{from{scale:.86}}
+#back h1{color:var(--cream);font-size:2rem}
+.hint{color:#fff;margin:0}
