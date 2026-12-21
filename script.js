@@ -71,7 +71,10 @@ function startSong() {
   song.play().then(() => music.pause()).catch(() => {});
 }
 function stopSong() { song.pause(); }
-$("flip").onclick = () => $("flip").classList.toggle("flipped");
+$("flip").onclick = () => {
+  $("flip").classList.toggle("flipped");
+  if (song.paused && !song.ended) startSong(); // cadangan kalau tadi diblokir
+};
 $("again").onclick = () => { stopSong(); $("result").hidden = true; print(); };
 $("close").onclick = () => { stopSong(); $("result").hidden = true; };
 $("see").onclick = () => { $("result").hidden = false; startSong(); };
@@ -88,8 +91,10 @@ $("open").onclick = async () => {
   $("open").disabled = true;
   playMusic();
   // buka izin audio untuk lagu kedua selagi masih dalam sentuhan
-  song.muted = true;
-  song.play().then(() => song.pause()).catch(() => {});
+  song.muted = false;
+  const p = song.play(); // iPhone: harus dipanggil langsung saat disentuh
+  song.pause();
+  if (p) p.catch(() => {});
   $("open").classList.add("loading");
   strip = await ready;
   $("intro").hidden = true;

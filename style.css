@@ -73,3 +73,26 @@ body::before{content:"";display:block;position:fixed;inset:0 auto auto 50%;trans
 @media (min-aspect-ratio:3/4){body::before{width:min(420px,100vw)}}
 .cover{background-image:url(card.webp);animation:fade .9s}
 .stage{background-image:url(printer2.webp);animation:fade .9s}
+
+/* iPhone: latar menyambung sampai balik jam dan bilah Safari */
+html{background:#3d0006 url(stars.jpg) top center/max(100vw,420px) auto repeat}
+@media (max-aspect-ratio:3/4){html{background-size:100vw auto}}
+body{background:transparent;min-height:100vh;min-height:100lvh}
+body::before,.cover,.stage{top:env(safe-area-inset-top,0px)}
+#see{bottom:calc(2% + env(safe-area-inset-bottom,0px))}
+
+/* desktop & tablet: muat setinggi layar, di tengah */
+@media (min-aspect-ratio:3/4){
+  html{background-size:420px auto}
+  body::before,.cover,.stage{width:46.16vh;width:46.16dvh}
+  body::before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+}
+@media (min-aspect-ratio:3/4){
+  html{background:#3d0006 url(desktop.jpg) top center/cover no-repeat fixed}
+  body::before{display:none}
+}
+
+/* HP: latar dibuat lebih panjang, menyambung dari latar utama */
+@media (max-aspect-ratio:3/4){
+  html{background:#68070a url(long.jpg) no-repeat;background-position:center env(safe-area-inset-top,0px);background-size:max(100vw,46.16vh) auto;background-size:max(100vw,46.16lvh) auto;min-height:100%}
+}
