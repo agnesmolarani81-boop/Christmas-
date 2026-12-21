@@ -1,4 +1,4 @@
-const MESSAGE = "Merry Christmas, my favorite person. Thank you for being part of my little world. Here's a tiny collection of our memories. ♡";
+const MESSAGE = "Merry Christmas, my favorite person. 𖹭\n\nI'm so grateful to have you in my life. Thank you for every little thing, every laugh, every memory, and every moment we've shared. You make ordinary days feel special just by being in them. I hope this Christmas brings you endless happiness, warmth, and beautiful things. No matter what happens, I hope we keep making lovely memories together. You will always be one of my favorite blessings. Merry Christmas, sweetheart! ⋆. 𐂂 ˚";
 
 const $ = id => document.getElementById(id);
 const out = $("out"), music = $("music");
@@ -41,6 +41,7 @@ function print() {
     $("front").src = out.toDataURL();
     $("message").textContent = MESSAGE;
     $("result").hidden = false; $("see").hidden = false;
+    startSong();
     printing = false;
   }
   requestAnimationFrame(tick);
@@ -64,18 +65,16 @@ song.loop = false;
 music.loop = false; // suara mesin cukup sekali
 $("toggle").hidden = true;
 song.preload = "auto";
-function stopSong() {
-  if (song.paused) return;
-  song.pause();
-}
-$("flip").onclick = () => {
-  if (!$("flip").classList.toggle("flipped")) return stopSong();
+function startSong() {
+  song.muted = false;
   song.currentTime = 0;
   song.play().then(() => music.pause()).catch(() => {});
-};
+}
+function stopSong() { song.pause(); }
+$("flip").onclick = () => $("flip").classList.toggle("flipped");
 $("again").onclick = () => { stopSong(); $("result").hidden = true; print(); };
 $("close").onclick = () => { stopSong(); $("result").hidden = true; };
-$("see").onclick = () => $("result").hidden = false;
+$("see").onclick = () => { $("result").hidden = false; startSong(); };
 function playMusic() {
   music.play().then(() => $("toggle").textContent = "Pause musik")
     .catch(() => $("toggle").textContent = "Play musik");
@@ -88,6 +87,9 @@ $("toggle").onclick = () => {
 $("open").onclick = async () => {
   $("open").disabled = true;
   playMusic();
+  // buka izin audio untuk lagu kedua selagi masih dalam sentuhan
+  song.muted = true;
+  song.play().then(() => song.pause()).catch(() => {});
   $("open").classList.add("loading");
   strip = await ready;
   $("intro").hidden = true;
