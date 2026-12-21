@@ -55,3 +55,9 @@ button{background:#8a1220;color:#f8e3c4;border:3px double #f0d3a8;outline:3px so
 #see{position:absolute;left:50%;transform:translateX(-50%);bottom:3%;margin:0;padding:12px 40px;white-space:nowrap}
 main{position:relative;max-width:420px}
 #result{background:#2a0309b3}
+
+/* latar penuh di layar HP */
+@media (max-aspect-ratio:3/4){
+  #intro,main{display:block;height:100vh;height:100dvh;min-height:0;max-width:none;margin:0;padding:0;overflow:hidden;position:relative}
+  .cover,.stage{position:absolute;left:50%;top:50%;margin:0;max-width:none;transform:translate(-50%,-50%);width:max(100vw,56.28vh);width:max(100vw,56.28dvh)}
+}
