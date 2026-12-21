@@ -7,7 +7,7 @@ const ready = new Promise(ok => {
   const img = new Image();
   img.onload = () => ok(img);
   img.onerror = () => ok(null);
-  img.src = "strip.png";
+  img.src = "strip.webp";
 });
 let strip;
 const draw = c => strip && c.drawImage(strip, 0, 0, out.width, out.height);
@@ -88,6 +88,7 @@ $("toggle").onclick = () => {
 $("open").onclick = async () => {
   $("open").disabled = true;
   playMusic();
+  $("open").classList.add("loading");
   strip = await ready;
   $("intro").hidden = true;
   $("booth").hidden = false;

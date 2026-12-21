@@ -53,3 +53,6 @@ button{background:#8a1220;color:#f8e3c4;border:3px double #f0d3a8;outline:3px so
 #see{position:absolute;left:50%;transform:translateX(-50%);bottom:2%;z-index:4;margin:0;padding:10px 36px;white-space:nowrap}
 #result{background:#2a0309b3}
 @media (min-aspect-ratio:3/4){.cover,.stage{width:min(420px,100vw)}}
+#open:active{background:#0004;border-radius:40px}
+#open.loading{opacity:1;background:#8a1220;border-radius:40px}
+#open.loading::after{content:"Membuka…"}
