@@ -58,16 +58,31 @@ function playMusic() {
   music.play().then(() => $("toggle").textContent = "Pause musik")
     .catch(() => $("toggle").textContent = "Play musik");
 }
-$("flip").onclick = () => $("flip").classList.toggle("flipped");
-$("again").onclick = () => { $("result").hidden = true; print(); };
-$("close").onclick = () => $("result").hidden = true;
+// lagu kedua saat ucapan terbuka (file: ucapan.mp3)
+const song = new Audio("ucapan.mp3");
+song.loop = false;
+music.loop = false; // suara mesin cukup sekali
+$("toggle").hidden = true;
+song.preload = "auto";
+function stopSong() {
+  if (song.paused) return;
+  song.pause();
+}
+$("flip").onclick = () => {
+  if (!$("flip").classList.toggle("flipped")) return stopSong();
+  song.currentTime = 0;
+  song.play().then(() => music.pause()).catch(() => {});
+};
+$("again").onclick = () => { stopSong(); $("result").hidden = true; print(); };
+$("close").onclick = () => { stopSong(); $("result").hidden = true; };
 $("see").onclick = () => $("result").hidden = false;
 function playMusic() {
   music.play().then(() => $("toggle").textContent = "Pause musik")
     .catch(() => $("toggle").textContent = "Play musik");
 }
 $("toggle").onclick = () => {
-  if (music.paused) playMusic();
+  if (!song.paused) song.pause();
+  else if (music.paused) playMusic();
   else { music.pause(); $("toggle").textContent = "Play musik"; }
 };
 $("open").onclick = async () => {
