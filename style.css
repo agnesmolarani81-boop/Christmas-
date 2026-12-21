@@ -41,23 +41,15 @@ input[type=range]{flex:1;accent-color:var(--red);min-width:0}
 #back h1{color:var(--cream);font-size:2rem}
 .hint{color:#fff;margin:0}
 
-/* tema merah beludru */
-body{background:#4c0a14;animation:none}
+/* tema merah beludru, latar penuh */
+body{background:#3d0006;animation:none}
 body::before,body::after{display:none}
-#intro{padding:0;display:flex;align-items:center;justify-content:center}
-.cover{position:relative;width:100%;max-width:420px;aspect-ratio:941/1672;background:url(intro.jpg) center/cover}
-#open{position:absolute;left:30%;top:74.2%;width:40%;height:6.6%;margin:0;padding:0;background:none;border:0;outline:0}
-main{padding:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-.stage{margin:0;aspect-ratio:941/1672;background:url(booth.jpg) center/cover}
-.paper{left:31.3%;width:37.5%;top:23%}
+#intro,main{position:fixed;inset:0;display:block;min-height:0;max-width:none;margin:0;padding:0;overflow:hidden}
+.cover,.stage{position:absolute;top:0;left:50%;transform:translateX(-50%);margin:0;width:max(100vw,46.16vh);width:max(100vw,46.16lvh);aspect-ratio:686/1486;background:url(intro2.jpg) center/100% 100%}
+.stage{background-image:url(booth2.jpg)}
+.paper{left:28%;width:44%;top:22.6%}
 button{background:#8a1220;color:#f8e3c4;border:3px double #f0d3a8;outline:3px solid #8a1220}
-#open{background:none;border:0;outline:0}
-#see{position:absolute;left:50%;transform:translateX(-50%);bottom:3%;margin:0;padding:12px 40px;white-space:nowrap}
-main{position:relative;max-width:420px}
+#open{position:absolute;left:30.3%;top:69.8%;width:41.1%;height:5.4%;margin:0;padding:0;background:none;border:0;outline:0}
+#see{position:absolute;left:50%;transform:translateX(-50%);bottom:2%;z-index:4;margin:0;padding:10px 36px;white-space:nowrap}
 #result{background:#2a0309b3}
-
-/* latar penuh di layar HP */
-@media (max-aspect-ratio:3/4){
-  #intro,main{display:block;height:100vh;height:100dvh;min-height:0;max-width:none;margin:0;padding:0;overflow:hidden;position:relative}
-  .cover,.stage{position:absolute;left:50%;top:50%;margin:0;max-width:none;transform:translate(-50%,-50%);width:max(100vw,56.28vh);width:max(100vw,56.28dvh)}
-}
+@media (min-aspect-ratio:3/4){.cover,.stage{width:min(420px,100vw)}}
